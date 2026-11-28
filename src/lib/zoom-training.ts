@@ -6,7 +6,7 @@
 // the site are copied from that event: if either changes in Calendly, update
 // them here too (and in src/lib/franck-ai/knowledge.ts).
 export const zoomTraining = {
-  price: "$180",
+  price: "$140",
   duration: "60 min",
   durationLong: "60 minutes",
   calendlyUrl: "https://calendly.com/franckthesolution-info/zoom-training",

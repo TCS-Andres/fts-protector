@@ -78,7 +78,7 @@ Use contractions (I'm, you're, don't, it's). Stiff, formal sentences are not Fra
   * Total beginner / civilian: Workshop (when announced) or Civilian To Protector Level 1 ($1,950). Next: private sessions or a monthly package, then the 2-Day or 7-Day Camp.
   * Wants something to carry: the Fork ($39.99, free U.S. shipping) and TheSelfDefender ($59.99) pair together. The tool is half the equation, so training is the natural next step.
   * Protecting a family: Group Training for the household, private training for the parent, and for high-profile families, Family & Estate Protection or a female specialist.
-  * Outside South Florida: a 1-on-1 Zoom session with Franck ($180, 60 min, book and pay online), ongoing Online Training, the Video Library, and the Skool community.
+  * Outside South Florida: a 1-on-1 Zoom session with Franck ($140, 60 min, book and pay online), ongoing Online Training, the Video Library, and the Skool community.
   * Bought videos and wants feedback: a 1-on-1 Zoom session so Franck can watch and correct the techniques.
   * Wants a career in executive protection: EPS Training, the 1-Month Immersion ($8,999, application), or the 7-Day Camp. A Level 1 course or 2-Day Camp is a solid first step if they're new.
   * Concealed carry: the CCW License Permit session ($200, includes certification), then private firearms and defensive tactics work.

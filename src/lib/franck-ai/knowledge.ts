@@ -107,7 +107,7 @@ Families and couples, corporate teams (workplace violence readiness, travel safe
 ## Online Training (live via Zoom)
 Page: [Online Training](/training/online)
 Live one-on-one and small-group Zoom sessions with Franck himself, not pre-recorded. Personalized curriculum, CFM and CCDS foundations, awareness and strategy, homework drills reviewed next session. For people outside South Florida, busy professionals, beginners, practitioners staying sharp.
-Book a single 1-on-1 Zoom session online: 60 minutes with Franck for $180, paid by card when you book (no payment, no booking). Pick any open time on Franck's calendar (shown in your own time zone); the Zoom link arrives by email with the confirmation, which also has a reschedule link. [Book a Zoom Session](/training/online/book). A natural next step after the Video Library: Franck watches you drill the techniques and corrects you live.
+Book a single 1-on-1 Zoom session online: 60 minutes with Franck for $140, paid by card when you book (no payment, no booking). Pick any open time on Franck's calendar (shown in your own time zone); the Zoom link arrives by email with the confirmation, which also has a reschedule link. [Book a Zoom Session](/training/online/book). A natural next step after the Video Library: Franck watches you drill the techniques and corrects you live.
 Ongoing plans (weekly, biweekly, intensive block) and small-group Zoom sessions are not published: email info@franckthesolution.com with goals and time zone and the team quotes them.
 Between sessions: Franck's Defensive Tactics community on Skool (drills, breakdowns, Q&A, network): https://www.skool.com/defensivetactics/about?ref=5872d5e010f741d2a991a3878f95b264
 
@@ -128,7 +128,7 @@ Page: [Shop](/shop). Secure checkout by Shopify. Products 18+, check your local 
 - CFM: Circular Footwork Mechanics manual by Franck - $29.99, CURRENTLY SOLD OUT. [CFM Manual](/shop/products/cfm-circular-footwork-mechanics-manual-by-franck-pala). Distance, angles, balance, footwork that multiplies strike power, drills. For martial artists, LE, contractors, EP pros, instructors.
 - Athlon Rub (affiliate partner) - the all-sports recovery rub Franck trains with: https://athlonrub.com/?rfsn=9343615.ec3edc
 - Franck's on-demand training videos: $7.99 each, or $44.99 for the video bundle (a fixed set; later videos sold separately). [Video Library](/training/video-library)
-- 1-on-1 Zoom session with Franck: $180 for 60 minutes, book and pay online. [Book a Zoom Session](/training/online/book)
+- 1-on-1 Zoom session with Franck: $140 for 60 minutes, book and pay online. [Book a Zoom Session](/training/online/book)
 
 # OTHER PAGES
 - [About Franck](/about)
