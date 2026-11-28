@@ -54,9 +54,13 @@ export default function CalendlyEmbed({
 
   return (
     <div>
+      {/* Fixed starting height: Calendly's iframe is 100% tall, so the box
+          needs a real height until the widget resizes it to fit each step.
+          relative + isolate keep Calendly's loading spinner centered and
+          visible inside the box. */}
       <div
         ref={ref}
-        className="w-full min-h-[700px] rounded-xl overflow-hidden bg-bg-steel-card border border-white/10"
+        className="relative isolate w-full h-[1040px] rounded-xl overflow-hidden bg-bg-steel-card border border-white/10"
       />
       <p className="text-text-muted text-xs font-body text-center mt-4">
         Calendar not showing?{" "}
