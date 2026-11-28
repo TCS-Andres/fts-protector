@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry(routes.trainingGroup, 0.7),
     entry("/training/eps", 0.7),
     entry(routes.trainingOnline, 0.7),
+    entry(routes.zoomBooking, 0.7),
     entry(routes.videoLibrary, 0.7),
     entry(routes.workshops, 0.7),
     entry(routes.selfDefender, 0.7),

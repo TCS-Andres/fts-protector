@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import RedDivider from "@/components/RedDivider";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import { links, routes } from "@/lib/links";
+import { zoomTraining } from "@/lib/zoom-training";
 
 const CONTACT_EMAIL = "info@franckthesolution.com";
 const MAILTO = `mailto:${CONTACT_EMAIL}?subject=Online%20Training%20Inquiry`;
@@ -52,18 +53,18 @@ const audience = [
 const steps = [
   {
     num: "01",
-    title: "Reach Out",
-    body: "Email us with your goals and time zone. Franck will set up a short call to understand what you need.",
+    title: "Pick a Time",
+    body: `Choose an open slot on Franck's calendar for a ${zoomTraining.durationLong} one-on-one session. Times show in your own time zone.`,
   },
   {
     num: "02",
-    title: "Schedule Your Sessions",
-    body: "Pick a cadence that works - weekly, biweekly, or an intensive block. Sessions run live over Zoom.",
+    title: "Pay to Confirm",
+    body: `${zoomTraining.price}, paid securely when you book. Your Zoom link arrives by email with the confirmation.`,
   },
   {
     num: "03",
     title: "Train Live",
-    body: "Show up, move, get corrected in real time - and build real capability from wherever you are.",
+    body: "Show up, move, get corrected in real time - and build real capability from wherever you are. Want a weekly plan or a small group? Email us your goals and time zone.",
   },
 ];
 
@@ -99,11 +100,23 @@ export default function OnlineTrainingPage() {
                 real-time coaching from Franck, personalized to your goals, no
                 matter where in the world you are.
               </p>
+              <div className="hero-animate hero-animate-3 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <a
+                  href={routes.zoomBooking}
+                  className="inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:shadow-[0_0_24px_rgba(46,114,184,0.5)] hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+                >
+                  Book a Zoom Session &rarr;
+                </a>
+                <p className="text-text-secondary text-sm font-body">
+                  <span className="text-white font-bold">{zoomTraining.price}</span>{" "}
+                  for {zoomTraining.durationLong}, one-on-one. Pay when you book.
+                </p>
+              </div>
               <a
                 href={MAILTO}
-                className="hero-animate hero-animate-3 inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:shadow-[0_0_24px_rgba(46,114,184,0.5)] hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+                className="hero-animate hero-animate-3 inline-block mt-5 text-accent-blue-light text-sm uppercase tracking-[2px] font-bold hover:text-white transition-colors font-body"
               >
-                Book Online Training &rarr;
+                Want a weekly plan or small group? Email us &rarr;
               </a>
             </div>
           </div>
@@ -240,15 +253,15 @@ export default function OnlineTrainingPage() {
               Ready to Train <span className="text-accent-red">Online?</span>
             </h2>
             <p className="text-text-secondary text-base lg:text-lg mb-8 font-body">
-              Tell us your goals and your time zone - we&apos;ll get your first
-              live session on the calendar.
+              Pick a time on Franck&apos;s calendar and book your first live
+              session: {zoomTraining.durationLong}, one-on-one, {zoomTraining.price}.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <a
-                href={MAILTO}
+                href={routes.zoomBooking}
                 className="inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
               >
-                Book Online Training
+                Book a Zoom Session
               </a>
               <a
                 href={routes.training}
@@ -258,8 +271,8 @@ export default function OnlineTrainingPage() {
               </a>
             </div>
             <p className="text-text-muted text-xs font-body mt-6">
-              Or email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-blue-light hover:underline">
+              Weekly plans and small groups: email{" "}
+              <a href={MAILTO} className="text-accent-blue-light hover:underline">
                 {CONTACT_EMAIL}
               </a>
             </p>

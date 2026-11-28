@@ -31,6 +31,8 @@ export const routes = {
   workshops: "/workshops",
   training: "/training",
   trainingOnline: "/training/online",
+  // Paid 1-on-1 Zoom session, booked on an embedded Calendly calendar
+  zoomBooking: "/training/online/book",
   trainingPrivate: "/training/private",
   trainingGroup: "/training/group",
   trainingEps: "/training/eps",

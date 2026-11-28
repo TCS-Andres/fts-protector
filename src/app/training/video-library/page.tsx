@@ -5,6 +5,7 @@ import RedDivider from "@/components/RedDivider";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import BuyButton from "@/components/shop/BuyButton";
 import { VideoOfferList, type VideoOffer } from "@/components/video-library/LessonList";
+import ZoomSessionOffer from "@/components/ZoomSessionOffer";
 import { routes } from "@/lib/links";
 import {
   formatMoney,
@@ -305,6 +306,15 @@ export default async function VideoLibraryPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <RedDivider />
+
+        {/* Live 1-on-1 coaching on Zoom */}
+        <section className="bg-bg-primary py-16 sm:py-20 lg:py-24 relative noise-bg">
+          <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 animate-on-scroll">
+            <ZoomSessionOffer />
           </div>
         </section>
 
