@@ -10,4 +10,8 @@ export const zoomTraining = {
   duration: "60 min",
   durationLong: "60 minutes",
   calendlyUrl: "https://calendly.com/franckthesolution-info/zoom-training",
+  // Short version of the cancellation policy. The full text lives in the
+  // Calendly event (More options > Payment > Payment terms); keep them in sync.
+  cancellation:
+    "Cancel or reschedule free up to 24 hours before your session, using the link in your confirmation email. Cancellations get a full refund. Late cancellations (within 24 hours) and no-shows are not refunded.",
 } as const;

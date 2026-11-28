@@ -37,7 +37,12 @@ const steps = [
   {
     num: "03",
     title: "Get Your Zoom Link",
-    body: "It arrives by email with your confirmation. Need a different time? Use the reschedule link in that email.",
+    body: "It arrives by email with your confirmation, along with links to cancel or reschedule.",
+  },
+  {
+    num: "04",
+    title: "Free Changes Up to 24 Hours Before",
+    body: zoomTraining.cancellation,
   },
 ];
 
