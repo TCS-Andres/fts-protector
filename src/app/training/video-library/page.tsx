@@ -6,7 +6,10 @@ import ScrollAnimator from "@/components/ScrollAnimator";
 import BuyButton from "@/components/shop/BuyButton";
 import { VideoOfferList, type VideoOffer } from "@/components/video-library/LessonList";
 import ZoomSessionOffer from "@/components/ZoomSessionOffer";
+import { SkoolVipOffer } from "@/components/SkoolCommunity";
 import { routes } from "@/lib/links";
+import { skool } from "@/lib/skool";
+import { zoomTraining } from "@/lib/zoom-training";
 import {
   formatMoney,
   getProduct,
@@ -271,6 +274,17 @@ export default async function VideoLibraryPage() {
                 Secure checkout by Shopify. Streaming only, so videos play on
                 this site and are not downloadable.
               </p>
+              <p className="text-text-secondary text-sm font-body leading-relaxed text-center mt-5">
+                Want all {skool.vip.seriesLessons} videos plus weekly training with Franck? They are
+                all included in VIP on Skool, {skool.vip.price} a{" "}
+                {skool.vip.period}.{" "}
+                <a
+                  href="#vip"
+                  className="text-accent-blue-light font-bold hover:text-white transition-colors whitespace-nowrap"
+                >
+                  See VIP &darr;
+                </a>
+              </p>
             </div>
           </section>
         ) : null}
@@ -311,10 +325,30 @@ export default async function VideoLibraryPage() {
 
         <RedDivider />
 
-        {/* Live 1-on-1 coaching on Zoom */}
+        {/* Live coaching: 1-on-1 on Zoom, or every week as a VIP on Skool */}
         <section className="bg-bg-primary py-16 sm:py-20 lg:py-24 relative noise-bg">
-          <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 animate-on-scroll">
-            <ZoomSessionOffer />
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="text-center mb-10 sm:mb-14 animate-on-scroll">
+              <p className="text-accent-blue-light text-sm uppercase tracking-[4px] font-bold mb-4 font-body">
+                Take It Further
+              </p>
+              <h2 className="font-heading text-4xl lg:text-5xl font-bold uppercase text-white">
+                Train <span className="text-accent-red">Live With Franck</span>
+              </h2>
+            </div>
+            <div className="grid lg:grid-cols-2 gap-6 items-stretch animate-on-scroll">
+              <ZoomSessionOffer points={zoomTraining.highlights} className="h-full" />
+              <SkoolVipOffer
+                id="vip"
+                title={
+                  <>
+                    All {skool.vip.seriesLessons} Videos, <span className="text-accent-red">Plus Every Week</span>
+                  </>
+                }
+                body={`VIP in Franck's Skool community includes all ${skool.vip.seriesLessons} videos, plus live training with Franck ${skool.vip.liveCall}, for ${skool.vip.price} a ${skool.vip.period}. VIP members watch the videos inside Skool.`}
+                className="h-full"
+              />
+            </div>
           </div>
         </section>
 
