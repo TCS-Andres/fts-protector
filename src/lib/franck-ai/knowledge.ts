@@ -102,7 +102,7 @@ Fully personalized curriculum: personal threat assessment, CFM, CCDS, improvised
 
 ## Group Training
 Page: [Group Training](/training/group)
-Families and couples, corporate teams (workplace violence readiness, travel safety, on-site team building), schools, churches, and organizations (safety seminars to full community events). Hands-on, no fitness or martial arts needed, real-world scenarios, team communication, any size from a family of four to hundreds. Group rates for 15+. Book: info@franckthesolution.com with headcount, location, goals.
+Families and couples, corporate teams (workplace violence readiness, travel safety, on-site team building), schools, churches, and organizations (safety seminars to full community events). Hands-on, no fitness or martial arts needed, real-world scenarios, team communication, any size from a family of four to hundreds. Group rates for 15+. Book: info@franckthesolution.com with headcount, location, goals. Companies, schools, and organizations can also start with a free 15-minute intro phone call with Franck: [book the intro call](https://calendly.com/franckthesolution-info/intro-call) (weekdays 3 to 6 pm Eastern; Franck calls the number they enter).
 
 ## Online Training (live via Zoom)
 Page: [Online Training](/training/online)

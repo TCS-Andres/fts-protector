@@ -7,6 +7,8 @@ export const links = {
   athlonRub: "https://athlonrub.com/?rfsn=9343615.ec3edc",
   skool:
     "https://www.skool.com/defensivetactics/about?ref=5872d5e010f741d2a991a3878f95b264",
+  // Free 15-minute phone call for companies, schools, and organizations (Calendly, no payment)
+  introCall: "https://calendly.com/franckthesolution-info/intro-call",
 
   // Brand / contact
   eprotection: "https://eprotectionvip.com",

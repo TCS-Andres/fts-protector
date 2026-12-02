@@ -7,7 +7,7 @@ import CertificationSection from "@/components/training/CertificationSection";
 import CivilianProtectorCourse from "@/components/training/CivilianProtectorCourse";
 import RatesSection from "@/components/training/RatesSection";
 import WhereWeTrain from "@/components/training/WhereWeTrain";
-import { routes } from "@/lib/links";
+import { links, routes } from "@/lib/links";
 
 const CONTACT_EMAIL = "info@franckthesolution.com";
 const MAILTO = `mailto:${CONTACT_EMAIL}?subject=Group%20Training%20Inquiry`;
@@ -117,12 +117,26 @@ export default function GroupTrainingPage() {
                 companies, schools, and teams - delivered by Franck Pala and
                 scaled to any group size.
               </p>
-              <a
-                href={MAILTO}
-                className="hero-animate hero-animate-3 inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:shadow-[0_0_24px_rgba(46,114,184,0.5)] hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
-              >
-                Book Group Training &rarr;
-              </a>
+              <div className="hero-animate hero-animate-3 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <a
+                  href={MAILTO}
+                  className="inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:shadow-[0_0_24px_rgba(46,114,184,0.5)] hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+                >
+                  Book Group Training &rarr;
+                </a>
+                <a
+                  href={links.introCall}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-9 py-4 border border-white/30 text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:border-accent-blue-light hover:text-accent-blue-light transition-all duration-300 min-h-[52px]"
+                >
+                  Free 15-Min Intro Call
+                </a>
+              </div>
+              <p className="hero-animate hero-animate-3 text-text-muted text-xs sm:text-sm font-body mt-4">
+                Companies, schools, and organizations: book a free 15-minute
+                call with Franck to plan your session.
+              </p>
             </div>
           </div>
         </section>
@@ -228,6 +242,19 @@ export default function GroupTrainingPage() {
                 </div>
               ))}
             </div>
+            <div className="text-center mt-12 animate-on-scroll">
+              <a
+                href={links.introCall}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-9 py-4 bg-accent-blue text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue-dark hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+              >
+                Start With a Free 15-Min Call &rarr;
+              </a>
+              <p className="text-text-muted text-xs font-body mt-3">
+                A quick phone call with Franck. No cost, no pressure.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -271,7 +298,15 @@ export default function GroupTrainingPage() {
                 All Training Options
               </a>
             </div>
-            <p className="text-text-muted text-xs font-body mt-6">
+            <a
+              href={links.introCall}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-6 text-accent-blue-light text-sm sm:text-base font-bold uppercase tracking-[2px] hover:underline font-body"
+            >
+              Prefer to talk first? Book a free 15-min intro call &rarr;
+            </a>
+            <p className="text-text-muted text-xs font-body mt-4">
               Or email{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-blue-light hover:underline">
                 {CONTACT_EMAIL}
