@@ -11,6 +11,8 @@ import EPImmersionProgram from "@/components/training/EPImmersionProgram";
 import WhereWeTrain from "@/components/training/WhereWeTrain";
 import LocationLine from "@/components/LocationLine";
 import { links, routes } from "@/lib/links";
+import { skool } from "@/lib/skool";
+import { zoomTraining } from "@/lib/zoom-training";
 
 // The course price and availability come from Shopify.
 export const revalidate = 60;
@@ -38,7 +40,7 @@ const trainingTypes: Program[] = [
   {
     kicker: "Live via Zoom",
     title: "Online Training",
-    body: "Train live with Franck from anywhere in the world. Real-time coaching sessions over Zoom - personalized programming, on-the-spot correction, and drills between sessions.",
+    body: `Train live with Franck from anywhere in the world: a 1-on-1 Zoom session for ${zoomTraining.price}, or every week as a VIP in his Skool community for ${skool.vip.price} a ${skool.vip.period}. Real-time coaching, on-the-spot correction, and drills between sessions.`,
     image: "/images/10_corporate_hr_training.png",
     cta: "Explore Online Training",
     href: routes.trainingOnline,
@@ -76,11 +78,11 @@ const trainingTypes: Program[] = [
 // Additional programs beyond the four core types.
 const morePrograms: Program[] = [
   {
-    kicker: "Community",
+    kicker: "Free Community",
     title: "Defensive Tactics on Skool",
-    body: "Franck's online community - drills, breakdowns, Q&A, and a network of committed protectors to keep you sharp between live sessions.",
+    body: `Join Franck's community free: a Start Here course, CFM foundations, street awareness and use of force, and a free full lesson on The Fork. Go VIP for ${skool.vip.price} a ${skool.vip.period} to train live with Franck ${skool.vip.liveCall}, get your drills reviewed, and unlock every course.`,
     image: "/images/11_school_safety_presentation.png",
-    cta: "Join the Community",
+    cta: "Join the Free Community",
     href: links.skool,
     external: true,
     status: "live",

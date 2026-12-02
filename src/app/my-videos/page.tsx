@@ -10,6 +10,9 @@ import LibraryShell, {
 import { routes } from "@/lib/links";
 import { MoreVideosList } from "@/components/video-library/LessonList";
 import ZoomSessionOffer from "@/components/ZoomSessionOffer";
+import { SkoolVipOffer } from "@/components/SkoolCommunity";
+import { skool } from "@/lib/skool";
+import { zoomTraining } from "@/lib/zoom-training";
 import { getVideoAccess, loginHref, refreshHref } from "@/lib/video-access";
 import {
   ownsVideo,
@@ -226,8 +229,17 @@ export default async function MyVideosPage({
         </div>
       ) : null}
 
-      <div className="mt-14 sm:mt-16 max-w-4xl">
-        <ZoomSessionOffer eyebrow="Take It Further" />
+      <div className="mt-14 sm:mt-16 grid lg:grid-cols-2 gap-6 items-stretch">
+        <ZoomSessionOffer
+          eyebrow="Take It Further"
+          points={zoomTraining.highlights}
+          className="h-full"
+        />
+        <SkoolVipOffer
+          eyebrow="Keep Training Every Week"
+          body={`Go VIP in Franck's Skool community: live training with Franck ${skool.vip.liveCall}, and send him videos of your drills for personal feedback.`}
+          className="h-full"
+        />
       </div>
     </LibraryShell>
   );

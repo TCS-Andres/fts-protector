@@ -1,3 +1,6 @@
+import { links } from "@/lib/links";
+import { skool } from "@/lib/skool";
+
 export default function OnlineTrainingSection() {
   return (
     <section className="bg-bg-secondary py-16 lg:py-20 relative noise-bg overflow-hidden">
@@ -11,17 +14,18 @@ export default function OnlineTrainingSection() {
           Can&apos;t Make It in Person?
         </h3>
         <p className="text-text-secondary text-base lg:text-lg leading-relaxed mb-8 font-body">
-          Franck also teaches through Florida Defensive Training&apos;s online
-          platform. Access firearms training, defensive tactics, and
-          scenario-based courses from anywhere.
+          Join Franck&apos;s Defensive Tactics community on Skool for free: a
+          Start Here course, CFM foundations, street awareness, and a free full
+          lesson on The Fork. Go VIP for {skool.vip.price} a {skool.vip.period}{" "}
+          to train live with Franck {skool.vip.liveCall}.
         </p>
         <a
-          href="https://www.skool.com/defensivetactics/about?ref=5872d5e010f741d2a991a3878f95b264"
+          href={links.skool}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block px-10 py-4 border-2 border-accent-blue text-accent-blue-light text-base font-bold uppercase tracking-[3px] rounded hover:bg-accent-blue hover:text-white transition-all duration-300"
         >
-          Explore Online Training &rarr;
+          Join the Free Community &rarr;
         </a>
       </div>
     </section>

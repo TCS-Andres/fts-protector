@@ -14,4 +14,11 @@ export const zoomTraining = {
   // Calendly event (More options > Payment > Payment terms); keep them in sync.
   cancellation:
     "Cancel or reschedule free up to 24 hours before your session, using the link in your confirmation email. Cancellations get a full refund. Late cancellations (within 24 hours) and no-shows are not refunded.",
+  // Short checklist for the offer card when it sits next to the VIP offer.
+  highlights: [
+    "60 minutes, one-on-one with Franck",
+    "Real-time correction on your technique",
+    "Pick any open time, shown in your time zone",
+    "Free to reschedule up to 24 hours before",
+  ],
 } as const;

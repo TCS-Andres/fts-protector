@@ -3,7 +3,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RedDivider from "@/components/RedDivider";
 import ScrollAnimator from "@/components/ScrollAnimator";
-import { links, routes } from "@/lib/links";
+import ZoomSessionOffer from "@/components/ZoomSessionOffer";
+import { FreeCommunityCta, SkoolVipOffer } from "@/components/SkoolCommunity";
+import { routes } from "@/lib/links";
+import { skool } from "@/lib/skool";
 import { zoomTraining } from "@/lib/zoom-training";
 
 const CONTACT_EMAIL = "info@franckthesolution.com";
@@ -112,12 +115,24 @@ export default function OnlineTrainingPage() {
                   for {zoomTraining.durationLong}, one-on-one. Pay when you book.
                 </p>
               </div>
-              <a
-                href={MAILTO}
-                className="hero-animate hero-animate-3 inline-block mt-5 text-accent-blue-light text-sm uppercase tracking-[2px] font-bold hover:text-white transition-colors font-body"
-              >
-                Want a weekly plan or small group? Email us &rarr;
-              </a>
+              <div className="hero-animate hero-animate-3 mt-6 flex flex-col items-start gap-3">
+                <a
+                  href="#train-weekly"
+                  className="text-white text-sm uppercase tracking-[2px] font-bold hover:text-accent-blue-light transition-colors font-body"
+                >
+                  Or train with Franck every week: VIP is{" "}
+                  <span className="text-accent-blue-light">
+                    {skool.vip.price}/{skool.vip.period}
+                  </span>{" "}
+                  &darr;
+                </a>
+                <a
+                  href={MAILTO}
+                  className="text-accent-blue-light text-sm uppercase tracking-[2px] font-bold hover:text-white transition-colors font-body"
+                >
+                  Want a weekly plan or small group? Email us &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -210,35 +225,49 @@ export default function OnlineTrainingPage() {
 
         <RedDivider />
 
-        {/* Complements */}
-        <section className="bg-bg-primary py-16 sm:py-20 lg:py-28 relative noise-bg">
-          <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 text-center animate-on-scroll">
-            <p className="text-accent-blue-light text-sm uppercase tracking-[4px] font-bold mb-4 font-body">
-              Between Sessions
-            </p>
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold uppercase text-white mb-6">
-              Keep Training <span className="text-accent-red">All Week</span>
-            </h2>
-            <p className="text-text-secondary text-base lg:text-lg leading-relaxed font-body mb-8">
-              Live Zoom sessions are the core - and between them you can drill
-              with Franck&apos;s Defensive Tactics community on Skool, or
-              rewatch any technique in the{" "}
-              <a
-                href={routes.videoLibrary}
-                className="text-accent-blue-light underline underline-offset-4 hover:text-white transition-colors"
-              >
-                on-demand video library
-              </a>
-              .
-            </p>
-            <a
-              href={links.skool}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-9 py-4 border border-accent-blue-light/50 text-accent-blue-light text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-blue hover:text-white hover:border-accent-blue transition-all duration-300 min-h-[52px]"
-            >
-              Join the Skool Community &rarr;
-            </a>
+        {/* 1-on-1 Zoom next to weekly VIP training, then the free community */}
+        <section
+          id="train-weekly"
+          className="scroll-mt-24 bg-bg-primary py-16 sm:py-20 lg:py-28 relative noise-bg"
+        >
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="text-center mb-10 sm:mb-14 animate-on-scroll">
+              <p className="text-accent-blue-light text-sm uppercase tracking-[4px] font-bold mb-4 font-body">
+                Two Ways to Train Live
+              </p>
+              <h2 className="font-heading text-4xl lg:text-5xl font-bold uppercase text-white">
+                One Session or <span className="text-accent-red">Every Week</span>
+              </h2>
+              <p className="text-text-secondary text-base lg:text-lg leading-relaxed font-body mt-5 max-w-2xl mx-auto">
+                Book Franck one-on-one when you want his eyes on you, or join
+                VIP in his Skool community and train with him every week. Between
+                sessions, rewatch any technique in the{" "}
+                <a
+                  href={routes.videoLibrary}
+                  className="text-accent-blue-light underline underline-offset-4 hover:text-white transition-colors"
+                >
+                  on-demand video library
+                </a>
+                .
+              </p>
+            </div>
+            <div className="grid lg:grid-cols-2 gap-6 items-stretch animate-on-scroll">
+              <ZoomSessionOffer
+                eyebrow="1-on-1 on Zoom"
+                title={
+                  <>
+                    One Session, <span className="text-accent-red">Just You</span>
+                  </>
+                }
+                body="Franck watches you drill, corrects you in real time, and builds the hour around your goals."
+                points={zoomTraining.highlights}
+                className="h-full"
+              />
+              <SkoolVipOffer className="h-full" />
+            </div>
+            <div className="mt-6 animate-on-scroll">
+              <FreeCommunityCta />
+            </div>
           </div>
         </section>
 
