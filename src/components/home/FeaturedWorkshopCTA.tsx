@@ -1,4 +1,10 @@
+import Link from "next/link";
+import { routes } from "@/lib/links";
+import { WORKSHOP_ANCHOR, getNextWorkshop } from "@/lib/workshop";
+
 export default function FeaturedWorkshopCTA() {
+  const workshop = getNextWorkshop();
+
   return (
     <section className="relative py-16 sm:py-20 lg:py-24 overflow-hidden">
       <div className="absolute inset-0 bg-bg-primary">
@@ -21,12 +27,32 @@ export default function FeaturedWorkshopCTA() {
           A hands-on self-defense workshop in Miami. No experience needed -
           real skills, taught by a working executive protection specialist.
         </p>
-        <p className="text-white text-lg sm:text-xl font-bold font-body">
-          Stay tuned for our next workshop.
-        </p>
-        <p className="text-text-secondary text-sm sm:text-base mt-2 font-body">
-          New dates and details will be announced soon.
-        </p>
+        {workshop ? (
+          <>
+            <p className="text-white text-lg sm:text-xl font-bold font-body">
+              Next up: {workshop.name}
+            </p>
+            <p className="text-text-secondary text-sm sm:text-base mt-2 mb-8 font-body">
+              {workshop.date}, {workshop.time}. {workshop.venue}, Miami. $
+              {workshop.price} per person.
+            </p>
+            <Link
+              href={`${routes.workshops}#${WORKSHOP_ANCHOR}`}
+              className="inline-flex items-center justify-center px-8 py-4 bg-accent-red text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-red-dark hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+            >
+              Save My Spot
+            </Link>
+          </>
+        ) : (
+          <>
+            <p className="text-white text-lg sm:text-xl font-bold font-body">
+              Stay tuned for our next workshop.
+            </p>
+            <p className="text-text-secondary text-sm sm:text-base mt-2 font-body">
+              New dates and details will be announced soon.
+            </p>
+          </>
+        )}
       </div>
     </section>
   );

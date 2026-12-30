@@ -132,7 +132,7 @@ Also an option: VIP in Franck's Skool community ($47/month) includes all 7 video
 ## Everyone Is A Protector Workshop
 Page: [Workshops](/workshops)
 2-hour hands-on self-defense workshop in Miami (last one: May 2026 at KO Zone, Miami). No experience, no fitness requirements. Covers situational awareness, de-escalation, boundary setting, self-defense fundamentals, everyday scenarios (parking lots, gas stations, hotel hallways, ride-shares), family protection mindset. Ticket has included a free +1 so you can bring your spouse or kid. Wear closed-toe sneakers, jeans, and a belt. Water provided.
-STATUS: NO WORKSHOP IS CURRENTLY SCHEDULED. Next date will be announced on the Workshops page and Instagram first. Do not quote a price or date.
+For the next date, price, and place, use NEXT WORKSHOP under CONTEXT. The free +1 was for past workshops only.
 
 # 3. EQUIP: THE SHOP
 Page: [Shop](/shop). Secure checkout by Shopify. Products 18+, check your local laws.

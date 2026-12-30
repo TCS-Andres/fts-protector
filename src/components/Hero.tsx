@@ -1,4 +1,6 @@
-export default function Hero() {
+import { WORKSHOP_ANCHOR, type Workshop } from "@/lib/workshop";
+
+export default function Hero({ workshop }: { workshop: Workshop | null }) {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden noise-bg">
       {/* Background image */}
@@ -23,9 +25,18 @@ export default function Hero() {
             </p>
 
             <div className="hero-animate hero-animate-1 flex flex-wrap items-center justify-center md:justify-start gap-2 mb-6">
-              <span className="inline-flex items-center px-4 py-2 bg-accent-blue/15 border border-accent-blue/40 rounded-full text-accent-blue-light text-xs uppercase tracking-[2px] font-bold font-body">
-                📅 Next Workshop - To Be Announced
-              </span>
+              {workshop ? (
+                <a
+                  href={`#${WORKSHOP_ANCHOR}`}
+                  className="inline-flex items-center px-4 py-2 bg-accent-blue/15 border border-accent-blue/40 rounded-full text-accent-blue-light text-xs uppercase tracking-[2px] font-bold font-body hover:text-white hover:border-accent-blue-light transition-colors"
+                >
+                  📅 Next Workshop - {workshop.dateShort}
+                </a>
+              ) : (
+                <span className="inline-flex items-center px-4 py-2 bg-accent-blue/15 border border-accent-blue/40 rounded-full text-accent-blue-light text-xs uppercase tracking-[2px] font-bold font-body">
+                  📅 Next Workshop - To Be Announced
+                </span>
+              )}
             </div>
 
             <h1 className="hero-animate hero-animate-2 font-heading text-[44px] sm:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase leading-[0.95] mb-3 text-white">
@@ -45,15 +56,35 @@ export default function Hero() {
             </p>
 
             <div className="hero-animate hero-animate-3 inline-block md:block">
-              <div className="border-l-2 border-accent-blue pl-5 text-left max-w-xl">
-                <p className="text-white text-lg sm:text-xl font-bold font-body">
-                  Stay tuned for our next workshop.
-                </p>
-                <p className="text-text-secondary text-sm sm:text-base mt-1.5 font-body">
-                  Dates for the next Everyone Is a Protector workshop will be
-                  announced here soon.
-                </p>
-              </div>
+              {workshop ? (
+                <>
+                  <div className="border-l-2 border-accent-blue pl-5 text-left max-w-xl">
+                    <p className="text-white text-lg sm:text-xl font-bold font-body">
+                      {workshop.name}
+                    </p>
+                    <p className="text-text-secondary text-sm sm:text-base mt-1.5 font-body">
+                      {workshop.date}, {workshop.time}. {workshop.venue}, Miami.
+                      ${workshop.price} per person.
+                    </p>
+                  </div>
+                  <a
+                    href={`#${WORKSHOP_ANCHOR}`}
+                    className="mt-6 inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-accent-red text-white text-sm sm:text-base font-bold uppercase tracking-[2px] rounded hover:bg-accent-red-dark hover:scale-[1.03] transition-all duration-300 min-h-[52px]"
+                  >
+                    See the Details
+                  </a>
+                </>
+              ) : (
+                <div className="border-l-2 border-accent-blue pl-5 text-left max-w-xl">
+                  <p className="text-white text-lg sm:text-xl font-bold font-body">
+                    Stay tuned for our next workshop.
+                  </p>
+                  <p className="text-text-secondary text-sm sm:text-base mt-1.5 font-body">
+                    Dates for the next Everyone Is a Protector workshop will be
+                    announced here soon.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

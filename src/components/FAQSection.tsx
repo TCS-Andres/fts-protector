@@ -4,11 +4,6 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "When is the next workshop?",
-    answer:
-      "There is no workshop currently scheduled. New dates are announced right here on this page first - stay tuned for the next Everyone Is a Protector workshop.",
-  },
-  {
     question: "I'm not athletic / I'm out of shape.",
     answer:
       "This workshop is designed for regular people. Not fighters. Not athletes. Everything is scaled to your fitness level. Franck has trained people from age 16 to 65, everyone leaves with real skills.",
@@ -72,7 +67,12 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   );
 }
 
-export default function FAQSection() {
+export default function FAQSection({ nextWorkshopAnswer }: { nextWorkshopAnswer: string }) {
+  const items = [
+    { question: "When is the next workshop?", answer: nextWorkshopAnswer },
+    ...faqs,
+  ];
+
   return (
     <section id="faq" className="bg-bg-secondary py-14 sm:py-20 lg:py-28 relative noise-bg">
       <div className="relative z-10 max-w-3xl mx-auto px-6 lg:px-12">
@@ -83,7 +83,7 @@ export default function FAQSection() {
         </div>
 
         <div className="animate-on-scroll">
-          {faqs.map((faq) => (
+          {items.map((faq) => (
             <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
           ))}
         </div>

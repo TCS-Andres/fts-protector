@@ -2,6 +2,7 @@
 // FrancktheSolution is, where it operates, and what each service page offers.
 import { SITE_URL, links } from "@/lib/links";
 import type { ServicePage } from "@/lib/service-pages";
+import { WORKSHOP_ANCHOR, type Workshop } from "@/lib/workshop";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 
@@ -76,6 +77,44 @@ export function servicePageSchema(page: ServicePage) {
         })),
       },
     ],
+  };
+}
+
+/** The next workshop as an event, so Google can show the date and place. */
+export function workshopSchema(workshop: Workshop) {
+  const url = `${SITE_URL}/workshops#${WORKSHOP_ANCHOR}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: `${workshop.name} with Franck Pala`,
+    description:
+      "A two-hour, hands-on night workshop in a real parking lot: awareness, footwork, use of force, and basic medic. Open to everybody.",
+    startDate: workshop.startsAt,
+    endDate: workshop.endsAt,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url,
+    image: `${SITE_URL}${workshop.poster}`,
+    location: {
+      "@type": "Place",
+      name: workshop.venue,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: workshop.street,
+        addressLocality: "Miami",
+        addressRegion: "FL",
+        postalCode: "33127",
+        addressCountry: "US",
+      },
+    },
+    organizer: { "@id": ORG_ID },
+    performer: { "@type": "Person", name: "Franck Pala" },
+    offers: {
+      "@type": "Offer",
+      price: workshop.price,
+      priceCurrency: "USD",
+      url: workshop.signupUrl || url,
+    },
   };
 }
 

@@ -90,7 +90,7 @@ const morePrograms: Program[] = [
   {
     kicker: "In Person",
     title: "Everyone Is A Protector Workshop",
-    body: "The hands-on self-defense workshop in Miami. No experience needed. There's no date currently scheduled - stay tuned for the next workshop.",
+    body: "The hands-on self-defense workshop in Miami. No experience needed.",
     image: "/images/hero_workshop_background.jpg",
     cta: "About the Workshop",
     href: routes.workshops,

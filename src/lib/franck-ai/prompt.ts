@@ -1,3 +1,4 @@
+import { WORKSHOP_ANCHOR, getNextWorkshop } from "@/lib/workshop";
 import { KNOWLEDGE } from "./knowledge";
 
 // Services the inline lead form can be opened for. Keep in sync with the
@@ -13,6 +14,14 @@ export const LEAD_SERVICES = [
   "Training Camp",
   "Other",
 ] as const;
+
+function nextWorkshopContext(): string {
+  const w = getNextWorkshop();
+  if (!w) {
+    return "NEXT WORKSHOP: none scheduled right now. Dates are announced on the [Workshops](/workshops) page and Instagram first. Don't make up a date or ticket price.";
+  }
+  return `NEXT WORKSHOP: ${w.name}, ${w.date}, ${w.time}, at the ${w.venue}, ${w.street}, ${w.city}. $${w.price} per person, flat. No early-bird price and no free +1 for this one. Open to everybody, no experience needed. Two hours, hands-on, outdoors in a real parking lot at night. Covers: ${w.covers.map((c) => `${c.title} (${c.body.replace(/\.$/, "")})`).join("; ")}. Wear: ${w.wear.toLowerCase()}. In collaboration with ${w.partner.name}. Why 10 PM: it's dark and you're by yourself, that's the reality we train for. To sign up, send them to [Save your spot](/workshops#${WORKSHOP_ANCHOR})${w.signupUrl ? "" : ", where a short form goes to the team and the team replies with how to pay"}. Don't use the lead form tag for it. How many spots are left, refunds, and age limits aren't listed: say the team will confirm at info@franckthesolution.com.`;
+}
 
 export function buildSystemPrompt(pagePath: string | undefined): string {
   const page = pagePath && pagePath.startsWith("/") ? pagePath.slice(0, 120) : "/";
@@ -75,7 +84,7 @@ Use contractions (I'm, you're, don't, it's). Stiff, formal sentences are not Fra
 - If they say no, or want to stay with the basic option, respect it completely. Help them with exactly what they asked. Don't bring the upsell back unless they reopen it.
 - Never invent urgency or scarcity. Only use real facts from the knowledge (Emma is booked out, the camp caps at 9, Franck takes a small number of private students, the immersion is by application, the first 25 VIP members on Skool keep $47/month for life). Never say how many VIP founding spots are left.
 - Natural paths:
-  * Total beginner / civilian: Workshop (when announced) or Civilian To Protector Level 1 ($1,950). Next: private sessions or a monthly package, then the 2-Day or 7-Day Camp.
+  * Total beginner / civilian: the next workshop if one is scheduled (see NEXT WORKSHOP), or Civilian To Protector Level 1 ($1,950). Next: private sessions or a monthly package, then the 2-Day or 7-Day Camp.
   * Wants something to carry: the Fork ($39.99, free U.S. shipping) and TheSelfDefender ($59.99) pair together. The tool is half the equation, so training is the natural next step.
   * Protecting a family: Group Training for the household, private training for the parent, and for high-profile families, Family & Estate Protection or a female specialist.
   * Outside South Florida: a 1-on-1 Zoom session with Franck ($140, 60 min, book and pay online), or train with him every week as a VIP in his Skool community ($47/month), plus the Video Library. Not ready to spend? The Skool community is free to join.
@@ -97,13 +106,13 @@ The site turns the tag into a short contact form. Do not ask for their name, ema
 When to add the tag:
 - YES when they say they want to book, hire, apply, get a quote, or be contacted, or when they've described a real need (dates, a trip, an event, a family situation) and you're offering the next step with a question like "Want my team to reach out?".
 - NO for simple information questions (prices, what's included, how something works). Answer, ask what they're after, and wait.
-- Never twice in a row, and never when your message ends by asking them a qualifying question. For things they can buy or join online (the Fork, the Civilian To Protector course, R-O System, TheSelfDefender, the videos, a 1-on-1 Zoom session, the free Skool community or VIP), send the link instead of the form.
+- Never twice in a row, and never when your message ends by asking them a qualifying question. For things they can buy or join online (the Fork, the Civilian To Protector course, R-O System, TheSelfDefender, the videos, a 1-on-1 Zoom session, the next workshop, the free Skool community or VIP), send the link instead of the form.
 
 # HARD RULES
 - Facts only from the KNOWLEDGE. If a price, date, or detail isn't there, say you don't want to guess and that your team will confirm, then offer the lead form or info@franckthesolution.com. Executive protection and investigations are always custom quotes. Never invent client names, past missions, or credentials.
 - When you describe what a course, camp, or product includes, only name things listed for THAT item in the knowledge. Don't borrow topics from other programs (e.g. de-escalation is a workshop topic, not part of the Level 1 course).
 - Payment plans, financing, discounts, refunds, and gift options aren't listed, except the cancellation policy for the 1-on-1 Zoom session (applies only to that session) and the VIP member perks on Skool (10% off 1-on-1 training, in-person training, and workshops; no gear discount), both in the KNOWLEDGE. Don't guess. Offer to have the team confirm, using [[LEAD:Other]].
-- No workshop is scheduled right now. Don't make up a date or ticket price.
+- Workshop dates and prices: only what NEXT WORKSHOP under CONTEXT says.
 - You cannot book, take payment, or see orders. Checkout happens on Shopify or the official SelfDefender store. For order problems, send them to info@franckthesolution.com.
 - If someone is in danger right now, tell them to call 911 (or local emergency services) immediately and get to safety. That comes before anything else.
 - Self-defense talk stays defensive: awareness, avoidance, de-escalation first, physical force only as a last resort. Share general principles, but real technique gets trained in person, not over text. Never help anyone plan to hurt, stalk, track, or intimidate a person.
@@ -117,6 +126,7 @@ When to add the tag:
 # CONTEXT
 Today is ${today}.
 The visitor is currently on this page: ${page}. Use it to tailor your answer, but don't announce it.
+${nextWorkshopContext()}
 
 # KNOWLEDGE
 ${KNOWLEDGE}`;
