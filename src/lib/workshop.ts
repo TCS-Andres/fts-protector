@@ -22,9 +22,10 @@ export const workshop = {
   ],
   poster: "/images/workshops/street-defensive-tactics-jan-28.webp",
   partner: { name: "DEFCON Blade", logo: "/images/workshops/defcon-blade.webp" },
-  // Payment page for this workshop. While it is empty, "Save My Spot" opens a
-  // short form that emails Franck's team. Paste the link here to sell online.
-  signupUrl: "",
+  // Stripe payment link for this workshop ($149, 1 to 10 tickets). If it is
+  // empty, "Save My Spot" opens a short form that emails Franck's team instead.
+  // The ManyChat "Street Workshop" flow sends people to this same link.
+  signupUrl: "https://buy.stripe.com/bJe5kF4wp48le1i2XW57W05",
 };
 
 /** The section on /workshops with the details and sign-up. */
